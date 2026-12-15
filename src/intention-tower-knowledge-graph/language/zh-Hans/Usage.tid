@@ -3,24 +3,13 @@ type: text/vnd.tiddlywiki
 
 \procedure lingo-base() $:/plugins/linonetwo/intention-tower-knowledge-graph/language/
 
-!!基本用法
+!! 基本用法
 
-# 提供<<lingo ShortName>>布局，使用 `ctrl+shift+L` 切换到该视图
-## 或使用侧边栏上的<<lingo ShortName $:/plugins/linonetwo/simple-layout-launcher/language/>>等布局启动器打开它
-# 打开布局后，顶部有一些按钮
-## 左边是一系列添加按钮，点击后会跳转回默认布局，并添加新的条目
-## 右边是直接跳转回默认布局的按钮
-# 等你添加了一些条目后，布局底部会显示一个数据表格，列出你添加的条目
-## 点击表格里的条目标题，会跳转回默认布局，并打开该条目
+# 使用 `Ctrl+Shift+L` 切换到<<lingo ShortName>>布局。
+# 在顶部输入关键词，按标题、显示标题、别名或正文搜索意义之塔中的条目。选择结果即可在标准布局中打开。
+# 输入标题后，选择「<<lingo Search/Create/task>>」「<<lingo Search/Create/project>>」或「<<lingo Search/Create/intention>>」创建条目。输入框留空时使用默认标题。
+# 点击「<<lingo BackToStandardLayout>>」退出此布局。
 
-!! 标签
+!! <<lingo Tabs/ArrangeNextWeek>>
 
-以下是本条目里用到的，用于表明条目记录了症状或健康情况的标签，添加按钮其实就是创建了带有这些标签的条目：
-
-<$list filter="[[$:/plugins/linonetwo/intention-tower-knowledge-graph/tags/debuff]] [[$:/plugins/linonetwo/intention-tower-knowledge-graph/tags/buff]] [[$:/plugins/linonetwo/intention-tower-knowledge-graph/tags/medicine]] [[$:/plugins/linonetwo/intention-tower-knowledge-graph/tags/condition]]">
-
-  <$macrocall $name="tag" tag={{!!text}} /> {{!!caption}} - {{!!description}}
-
-</$list>
-
-你可以通过给任意条目添加 [[$:/TraitTag/OPMI/Status]] 标签来制作你自己的[ext[超级标签|https://github.com/tiddly-gittly/super-tag/]]。
+选择一周，按提示创建对应条目，即可在星期表上方编辑正文。选中某一天，双击表格中的项目即可将其加入当天安排，再次双击即可移除。

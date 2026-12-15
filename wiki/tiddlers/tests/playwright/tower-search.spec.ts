@@ -68,8 +68,13 @@ test('supports keyboard creation and keeps the search scope for special prefixes
   await expect.poll(() => page.evaluate(() => $tw.wiki.getTiddler('Keyboard task')?.fields.tags)).toEqual(['任务']);
 });
 
-test('creates localized default titles from empty input', async ({ page }) => {
-  for (const [title, tags] of [['新任务', ['任务']], ['新项目', ['项目', '任务']], ['新意义', ['意义']]] as const) {
+test('creates localized default titles and preserves multi-word tags', async ({ page }) => {
+  await page.evaluate(plugin => {
+    $tw.wiki.setText(`${plugin}/Config/task-tag`, 'text', undefined, 'My tasks');
+    $tw.wiki.setText(`${plugin}/Config/project-tag`, 'text', undefined, 'My projects');
+    $tw.wiki.setText(`${plugin}/Config/intention-tag`, 'text', undefined, 'My intentions');
+  }, plugin);
+  for (const [title, tags] of [['新任务', ['My tasks']], ['新项目', ['My projects', 'My tasks']], ['新意义', ['My intentions']]] as const) {
     await page.evaluate(({ plugin }) => {
       $tw.wiki.setText('$:/layout', 'text', undefined, `${plugin}/layout/layout`);
     }, { plugin });
@@ -156,8 +161,11 @@ test('fills the weekly table container on wide screens', async ({ page }) => {
   await expect.poll(async () => (await metrics()).tableWidth).toBeGreaterThan(1500);
   const sizes = await metrics();
   expect(Math.abs(sizes.tableWidth - sizes.containerWidth)).toBeLessThan(5);
-  for (const width of [2560, 1024]) {
+  for (const width of [2560, 1024, 390]) {
     await page.setViewportSize({ width, height: 1080 });
-    await expect.poll(async () => Math.abs((await metrics()).tableWidth - (width - 30))).toBeLessThan(5);
+    const containerWidth = (await table.boundingBox())!.width;
+    await expect.poll(async () => Math.abs((await metrics()).tableWidth - containerWidth)).toBeLessThan(5);
+    const next = (await table.locator('.tc-hyper-table-next-btn').boundingBox())!;
+    expect(next.x + next.width).toBeLessThanOrEqual(width);
   }
 });

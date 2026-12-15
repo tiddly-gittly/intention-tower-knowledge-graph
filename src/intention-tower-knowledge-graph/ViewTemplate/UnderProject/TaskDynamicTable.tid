@@ -11,20 +11,5 @@ tags: $:/tags/ITKG/UnderProject
   filter=<<get-non-completed-leaf-tasks>>
   omitTags="[{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/project-tag}] [{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/task-tag}]"
   sort="tmo_priority tmo_importance modified"
-  columns="""
-    [
-      {
-        field: 'title',
-        width: 'auto',
-      },
-      {
-        field: 'tags',
-        width: 200,
-      },
-      ...$tw.modules.execute('$:/plugins/linonetwo/intention-tower-knowledge-graph/utils/table-columns.js').getColumns(
-        $tw.wiki.getTiddlerText('$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/defaultFields-TaskDynamicTable', '')
-          .split(' ').filter(field => field && !(['title', 'tags'].includes(field))),
-      ),
-    ]
-  """
+  columns="$tw.modules.execute('$:/plugins/linonetwo/intention-tower-knowledge-graph/utils/table-columns.js').getTableColumns('TaskDynamicTable')"
 />

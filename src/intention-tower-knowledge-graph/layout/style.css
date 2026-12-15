@@ -34,10 +34,12 @@ div.intention-tower-knowledge-graph-container {
   width: 100%;
 }
 
-.intention-tower-knowledge-graph-container .tc-hyper-table,
-.intention-tower-knowledge-graph-container .tc-hyper-table-list-table {
-  width: 100%;
+.itkg-week-arrangement-container .tc-hyper-table-input-container,
+.itkg-week-arrangement-container .tc-hyper-table-search-input {
   min-width: 0;
+}
+.itkg-week-arrangement-container .tc-hyper-table-search-btn {
+  white-space: nowrap;
 }
 
 @media (max-width: 640px) {

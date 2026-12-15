@@ -12,6 +12,16 @@ describe('ITKG table columns', function() {
     $tw.wiki.addTiddler(originalLanguage);
     $tw.wiki.deleteTiddler('$:/languages/ITKG-test');
     $tw.wiki.deleteTiddler('ITKG date test');
+    $tw.wiki.deleteTiddler('$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/defaultFields-Test');
+  });
+
+  it('reads a TiddlyWiki field list once and keeps the primary columns unique', function() {
+    var columns = require('$:/plugins/linonetwo/intention-tower-knowledge-graph/utils/table-columns.js');
+    $tw.wiki.addTiddler({
+      title: '$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/defaultFields-Test',
+      text: 'title  tags modified\n[[custom field]] modified'
+    });
+    expect(columns.getTableColumns('Test').map(function(column) { return column.field; })).toEqual(['title', 'tags', 'modified', 'custom field']);
   });
 
   it('sorts translated priorities by their meaning in both directions', function() {
