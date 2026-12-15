@@ -22,7 +22,7 @@ ITKG is a knowledge and task management framework for tiddlywiki. ITKG short for
 
 The toolbar searches Intention Tower entries by title, caption, alias and body.
 Choose a creation action to use your input as a task, project or intention title.
-This requires [autocomplete 0.9.7](https://github.com/tiddly-gittly/tw-command-palette/pull/46)
+This requires [autocomplete 0.9.7](https://github.com/tiddly-gittly/tw-command-palette/releases/tag/v0.9.7)
 or later. The demo wiki includes the plugin.
 
 ## Development
