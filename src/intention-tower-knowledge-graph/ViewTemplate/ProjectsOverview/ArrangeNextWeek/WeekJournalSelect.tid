@@ -2,7 +2,13 @@ title: $:/plugins/linonetwo/intention-tower-knowledge-graph/ViewTemplate/WeekJou
 
 \whitespace trim
 \procedure lingo-base() $:/plugins/linonetwo/intention-tower-knowledge-graph/language/
-\define get-journal-tags() $(journalTextFieldTags)$ $(journalTagsFieldTags)$ $(weekJournalTags)$
+\function get-journal-tags()
+[enlist{$:/config/NewJournal/Tags}]
+[enlist{$:/config/NewJournal/Tags!!tags}]
+[enlist{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/WeekJournalTags}]
+[[$:/tags/ITKG/WeeklyEntry]]
++[format:titlelist[]join[ ]]
+\end
 \procedure currentWeekIndexTiddler() $:/temp/ITKG/CurrentWeekIndex
 \function journal-title-this-week()
 [weekstart{$:/temp/ITKG/CurrentWeekIndex}format:date{$:/config/NewJournal/Title}]
@@ -21,13 +27,11 @@ title: $:/plugins/linonetwo/intention-tower-knowledge-graph/ViewTemplate/WeekJou
   <% if [<journal-title-this-week>is[missing]] %>
     <$button>
       <<lingo CreateWeekJournal>> <<journal-title-this-week>>
-      <$let weekJournalTags={{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/WeekJournalTags}} journalTextFieldTags={{$:/config/NewJournal/Tags}} journalTagsFieldTags={{$:/config/NewJournal/Tags!!tags}}>
-        <$action-createtiddler
-          $basetitle=<<journal-title-this-week>>
-          tags=<<get-journal-tags>>
-          text={{$:/config/NewJournal/Text}}
-        />
-      </$let>
+      <$action-createtiddler
+        $basetitle=<<journal-title-this-week>>
+        tags=<<get-journal-tags>>
+        text={{$:/config/NewJournal/Text}}
+      />
     </$button>
   <% else %>
     <$button>

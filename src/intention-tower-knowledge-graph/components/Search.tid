@@ -1,0 +1,28 @@
+title: $:/plugins/linonetwo/intention-tower-knowledge-graph/Components/Search
+
+\procedure lingo-base() $:/plugins/linonetwo/intention-tower-knowledge-graph/language/
+\procedure itkg-search-candidates()
+[{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/task-tag}]
+[{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/project-tag}]
+[{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/intention-tag}]
+[{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/default-calendar-entry-tag}]
++[!match[]taggingtree[]]
+[enlist{$:/plugins/linonetwo/intention-tower-knowledge-graph/Config/WeekJournalTags}tagging[]]
+[tag[$:/tags/ITKG/WeeklyEntry]]
+[has[projects-on-1]] [has[projects-on-2]] [has[projects-on-3]] [has[projects-on-4]]
+[has[projects-on-5]] [has[projects-on-6]] [has[projects-on-7]]
++[!is[system]]
+\end
+
+<$wikify name="itkg-search-placeholder" text="<<lingo Search/Placeholder>>">
+  <$auto-complete-search
+    id="itkg"
+    candidateFilter=<<itkg-search-candidates>>
+    actionFilter="[all[tiddlers+shadows]tag[$:/tags/ITKG/SearchAction]nsort[order]]"
+    placeholder=<<itkg-search-placeholder>>
+    autoFocus="no"
+    openOnFocus="yes"
+    detachedMediaQuery="none"
+    limit="30"
+  />
+</$wikify>
