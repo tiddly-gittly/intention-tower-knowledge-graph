@@ -17,7 +17,6 @@ title: $:/plugins/linonetwo/intention-tower-knowledge-graph/Components/Search
 <$wikify name="itkg-search-placeholder" text="<<lingo Search/Placeholder>>">
   <$auto-complete-search
     id="itkg"
-    mode="search"
     candidateFilter=<<itkg-search-candidates>>
     actionFilter="[all[tiddlers+shadows]tag[$:/tags/ITKG/SearchAction]nsort[order]]"
     placeholder=<<itkg-search-placeholder>>
